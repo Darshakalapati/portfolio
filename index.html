@@ -1003,31 +1003,51 @@ if(idc)idc.addEventListener('click',()=>idc.classList.toggle('flipped'));
   let H=canvas.clientHeight||360;renderer.setSize(canvas.clientWidth||400,H,false);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(50,(canvas.clientWidth||400)/H,0.1,100);camera.position.z=4.2;
-  camera.position.z=7.2; camera.position.y=2.0;
+  camera.position.set(0,0,6.6);
   const group=new THREE.Group();scene.add(group);
   scene.add(new THREE.AmbientLight(0xffffff,0.82));
   const dl=new THREE.DirectionalLight(0xffffff,0.62); dl.position.set(4,7,5); scene.add(dl);
-  // ---- Interactive 3D data chart (drag to rotate) ----
-  const N=6, gap=0.6, sz=0.4, off=(N-1)*gap/2;
-  const c1=new THREE.Color(0x2a2d3a), c2=new THREE.Color(0xe11d2a);
-  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
-    const hgt=0.5+Math.random()*2.5;
-    const geo=new THREE.BoxGeometry(sz,hgt,sz); geo.translate(0,hgt/2,0);
-    const t=Math.min(1,(hgt-0.5)/2.5);
-    const bar=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c1.clone().lerp(c2,t)}));
-    bar.position.set(i*gap-off,0,j*gap-off); group.add(bar);
+  // ---- Interactive 3D neural-network cluster (drag to rotate) ----
+  const NODES=48, R=2.15, pts=[];
+  const jit=()=>(Math.random()-0.5)*0.55;
+  for(let i=0;i<NODES;i++){
+    const y=1-(i/(NODES-1))*2, rr=Math.sqrt(Math.max(0,1-y*y)), phi=i*2.399963;
+    pts.push(new THREE.Vector3(Math.cos(phi)*rr*R+jit(), y*R*0.9+jit(), Math.sin(phi)*rr*R+jit()));
   }
-  group.add(new THREE.Mesh(new THREE.BoxGeometry(N*gap+0.35,0.08,N*gap+0.35),new THREE.MeshLambertMaterial({color:0xefedf0})));
+  for(let k=0;k<7;k++) pts.push(new THREE.Vector3((Math.random()-0.5)*2.4,(Math.random()-0.5)*2.4,(Math.random()-0.5)*2.4));
+  const sphGeo=new THREE.SphereGeometry(1,18,18);
+  const redMat=new THREE.MeshLambertMaterial({color:0xe11d2a});
+  const darkMat=new THREE.MeshLambertMaterial({color:0x2a2d3a});
+  const pulses=[];
+  pts.forEach(p=>{
+    const isRed=Math.random()<0.34, base=0.055+Math.random()*0.06;
+    const m=new THREE.Mesh(sphGeo,isRed?redMat:darkMat);
+    m.position.copy(p); m.scale.setScalar(base); group.add(m);
+    if(isRed) pulses.push({m,base,ph:Math.random()*6.283});
+  });
+  const seg=[], seen=new Set(), K=2;
+  for(let i=0;i<pts.length;i++){
+    const d=[];
+    for(let j=0;j<pts.length;j++) if(i!==j) d.push([pts[i].distanceToSquared(pts[j]),j]);
+    d.sort((a,b)=>a[0]-b[0]);
+    for(let k=0;k<K;k++){const j=d[k][1], key=i<j?i+'_'+j:j+'_'+i; if(seen.has(key))continue; seen.add(key);
+      seg.push(pts[i].x,pts[i].y,pts[i].z, pts[j].x,pts[j].y,pts[j].z);}
+  }
+  const lgeo=new THREE.BufferGeometry();
+  lgeo.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
+  group.add(new THREE.LineSegments(lgeo,new THREE.LineBasicMaterial({color:0xe11d2a,transparent:true,opacity:0.2})));
   // ---- drag to rotate (inertia + idle auto-rotate) ----
-  let dragging=false,lastX=0,lastY=0,vY=0,vX=0,rotY=-0.6,rotX=0.36;
+  let dragging=false,lastX=0,lastY=0,vY=0,vX=0,rotY=-0.5,rotX=0.18;
   canvas.style.cursor='grab'; canvas.style.touchAction='none';
   canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;vX=vY=0;canvas.style.cursor='grabbing';});
-  window.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*0.01;rotX+=dy*0.008;rotX=Math.max(-0.05,Math.min(1.15,rotX));vY=dx*0.01;vX=dy*0.008;});
+  window.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*0.01;rotX+=dy*0.008;rotX=Math.max(-0.7,Math.min(0.9,rotX));vY=dx*0.01;vX=dy*0.008;});
   window.addEventListener('pointerup',()=>{dragging=false;canvas.style.cursor='grab';});
-  function animate(){requestAnimationFrame(animate);
-    if(!dragging){rotY+=0.0032+vY; rotX+=vX; vY*=0.93; vX*=0.93; rotX=Math.max(-0.05,Math.min(1.15,rotX));}
+  function animate(ts){requestAnimationFrame(animate);
+    const t=(ts||0)*0.001;
+    for(let i=0;i<pulses.length;i++){const s=pulses[i].base*(1+0.4*Math.sin(t*2+pulses[i].ph));pulses[i].m.scale.setScalar(s);}
+    if(!dragging){rotY+=0.0032+vY; rotX+=vX; vY*=0.93; vX*=0.93; rotX=Math.max(-0.7,Math.min(0.9,rotX));}
     group.rotation.y=rotY; group.rotation.x=rotX;
-    camera.lookAt(0,0.85,0); renderer.render(scene,camera);}
+    camera.lookAt(0,0,0); renderer.render(scene,camera);}
   animate();
   window.addEventListener('resize',()=>{H=canvas.clientHeight||H;const w=canvas.clientWidth||400;camera.aspect=w/H;camera.updateProjectionMatrix();renderer.setSize(w,H,false);});
 })();
