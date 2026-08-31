@@ -98,6 +98,10 @@
   .hero-stats .s{display:flex;flex-direction:column}
   .hero-stats .n{font-family:'Space Grotesk';font-size:1.9rem;font-weight:700;color:var(--red)}
   .hero-stats .l{font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+  .hero-creds{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 24px}
+  .cred{display:inline-flex;align-items:center;gap:8px;font-size:.83rem;font-weight:600;color:var(--charcoal);
+    background:#fff;border:1px solid var(--stroke);border-radius:100px;padding:7px 15px;box-shadow:var(--shadow)}
+  .cred .cdot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 3px rgba(225,29,42,.12)}
 
   .orb-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
   #orb-canvas{width:100%;height:420px;max-width:430px}
@@ -494,6 +498,11 @@
         <span class="eyebrow"><span class="pulse"></span>Open to Data Science, Data Engineering &amp; AI roles</span>
         <h1>Turning <span class="g">complex data</span><br/>into intelligent, reliable systems.</h1>
         <p class="hero-role"><span class="tw" id="typed"></span><span class="cursor"></span></p>
+        <div class="hero-creds">
+          <span class="cred"><span class="cdot"></span>Ex-Accenture</span>
+          <span class="cred"><span class="cdot"></span>M.S. Data Science · Wichita State</span>
+          <span class="cred"><span class="cdot"></span>3+ yrs enterprise data</span>
+        </div>
         <p class="hero-desc">Data scientist and software engineer with 3+ years at Accenture delivering enterprise data migration and workflow automation. With a Master's in Data Science, I now build AI-powered and data-driven products — from LLM-based automation tools to interactive 3D analytics platforms — turning complex data into systems people rely on.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View my work →</a>
