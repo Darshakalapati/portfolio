@@ -455,6 +455,29 @@
     .skill-cat,.cert-card{padding:20px}
   }
 
+
+  /* ============================================================
+     TYPOGRAPHY NORMALIZATION — one clean type scale, clean bullets
+     ============================================================ */
+  /* body copy: paragraphs */
+  .hero-desc,.sec-head p,.am-copy p,#contact p,.explore-head p{font-size:1.02rem;line-height:1.72;font-weight:400}
+  .am-copy p strong{font-weight:400;color:inherit}
+  /* card / secondary copy */
+  .pback .pdesc,.pf-tagline,.cc-intro,.edu-item p,.hero-role{font-size:.95rem;line-height:1.62}
+  /* list items with clean dot bullets (no glyphs) */
+  .tl-card li{font-size:.95rem;line-height:1.65;padding-left:18px}
+  .tl-card li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);top:.66em;left:0}
+  .pback li{font-size:.9rem;line-height:1.55;padding-left:16px}
+  .pback li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);top:.6em;left:0}
+  /* meta text */
+  .tl-co,.tl-co .loc,.cc-tools,.edu-item .edate,.tech .lvl{font-size:.86rem}
+  /* hero badges + flip cues use the site's red-dot motif instead of symbols */
+  .orb-badge .bd{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 3px rgba(225,29,42,.12)}
+  .flip-cue::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+  .flip-cue .cx{display:none}
+  .idcard .flip-hint{font-size:.64rem;letter-spacing:.04em}
+  /* consistent heading weights in cards */
+  .tl-role,.pfront h3,.pback h3,.cert-card h4,.edu-item h3,.skill-row .cat h3{font-weight:600;letter-spacing:-0.01em}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -518,10 +541,10 @@
       </div>
       <div class="orb-wrap">
         <canvas id="orb-canvas"></canvas>
-        <div class="orb-badge b1"><span class="mono">&lt;/&gt;</span> Python · SQL</div>
-        <div class="orb-badge b2"><span class="mono">◆</span> GenAI · LLM APIs</div>
-        <div class="orb-badge b3"><span class="mono">▤</span> Power BI · AWS</div>
-        <div class="orb-badge b4"><span class="mono">▦</span> Machine Learning · EDA</div>
+        <div class="orb-badge b1"><span class="bd"></span>Python · SQL</div>
+        <div class="orb-badge b2"><span class="bd"></span>GenAI · LLM APIs</div>
+        <div class="orb-badge b3"><span class="bd"></span>Power BI · AWS</div>
+        <div class="orb-badge b4"><span class="bd"></span>Machine Learning · EDA</div>
       </div>
     </div>
   </div>
@@ -539,8 +562,8 @@
       <div class="am-copy">
         <span class="kicker">Professional Summary</span>
         <h3>Hi, I'm <span class="g">Darshak</span>.</h3>
-        <p>I am a data scientist and software engineer with over three years of experience delivering large-scale data migration, implementation, and workflow automation for enterprise clients. During my time at <strong>Accenture</strong> — across the Bath &amp; Body Works migration and internal engineering programs — I orchestrated batch-driven pipelines with Control-M, engineered end-to-end Shell and Linux scripts for legacy-to-modern database migrations, and performed rigorous SQL source-to-target validation, consistently safeguarding <strong>data integrity, accuracy, and security</strong> throughout the transition lifecycle.</p>
-        <p>Having <strong>completed a Master's in Data Science at Wichita State University</strong>, I have extended that engineering discipline into analytics, machine learning, and applied AI. My projects reflect this breadth — from statistical research on national employment data and a data-storytelling case study, to an <strong>AI-powered resume-tailoring engine</strong> built on the Claude and Gemini APIs with ATS optimization, and an <strong>interactive 3D healthcare analytics platform</strong> engineered with WebGL — each shipped with modern tooling and CI/CD.</p>
+        <p>I am a data scientist and software engineer with over three years of experience delivering large-scale data migration, implementation, and workflow automation for enterprise clients. During my time at Accenture — across the Bath &amp; Body Works migration and internal engineering programs — I orchestrated batch-driven pipelines with Control-M, engineered end-to-end Shell and Linux scripts for legacy-to-modern database migrations, and performed rigorous SQL source-to-target validation, consistently safeguarding data integrity, accuracy, and security throughout the transition lifecycle.</p>
+        <p>Having completed a Master's in Data Science at Wichita State University, I have extended that engineering discipline into analytics, machine learning, and applied AI. My projects reflect this breadth — from statistical research on national employment data and a data-storytelling case study, to an AI-powered resume-tailoring engine built on the Claude and Gemini APIs with ATS optimization, and an interactive 3D healthcare analytics platform engineered with WebGL — each shipped with modern tooling and CI/CD.</p>
         <p>My growth is grounded in continuous learning, supported by professional certifications in Power BI, Data Ingestion with Python, Data Visualization, Robotic Process Automation, and Cybersecurity Compliance &amp; Frameworks.</p>
         <p class="sign">Above all, I value accuracy, clarity, and building data systems people can genuinely trust.</p>
         <div class="idcard-wrap">
@@ -553,7 +576,7 @@
                   <div class="nm">Darshak Alapati</div>
                   <div class="meta">ID · DS-2026<br/>Wichita, KS<br/>Status: Open to work</div>
                 </div>
-                <div class="flip-hint">click to flip ⟲</div>
+                <div class="flip-hint">click to flip</div>
               </div>
               <div class="face back">
                 <div class="stripe"></div>
@@ -621,7 +644,7 @@
     <div class="timeline">
       <div class="tl-item reveal"><div class="tl-card card">
         <div class="tl-top"><span class="tl-role">Custom Software Engineering Analyst</span><span class="tl-date">Nov 2023 — Jan 2024</span></div>
-        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Bath &amp; Body Works Migration</em> <span class="loc">📍 Hyderabad, India</span></div>
+        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Bath &amp; Body Works Migration</em> <span class="loc">Hyderabad, India</span></div>
         <ul>
           <li>Executed and monitored batch-driven data workflows using Control-M to support enterprise-scale processing.</li>
           <li>Developed and optimized Shell scripts to reduce batch latency and improve throughput.</li>
@@ -633,7 +656,7 @@
       </div></div>
       <div class="tl-item reveal"><div class="tl-card card">
         <div class="tl-top"><span class="tl-role">Custom Software Engineering Associate</span><span class="tl-date">Oct 2022 — Oct 2023</span></div>
-        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Bath &amp; Body Works Migration</em> <span class="loc">📍 Hyderabad, India</span></div>
+        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Bath &amp; Body Works Migration</em> <span class="loc">Hyderabad, India</span></div>
         <ul>
           <li>Developed end-to-end Shell and Linux scripts for large-scale legacy-to-modern database migrations.</li>
           <li>Performed SQL-based source-to-target validation to ensure data accuracy and completeness.</li>
@@ -645,7 +668,7 @@
       </div></div>
       <div class="tl-item reveal"><div class="tl-card card">
         <div class="tl-top"><span class="tl-role">Application Development Associate</span><span class="tl-date">Oct 2021 — Oct 2022</span></div>
-        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Accenture Internal</em> <span class="loc">📍 Hyderabad, India</span></div>
+        <div class="tl-co">Accenture Solutions Pvt. Ltd. · <em>Accenture Internal</em> <span class="loc">Hyderabad, India</span></div>
         <ul>
           <li>Built foundational expertise in enterprise application development tools and frameworks.</li>
           <li>Analyzed application and operational data to identify trends and performance indicators.</li>
@@ -655,7 +678,7 @@
       </div></div>
       <div class="tl-item reveal"><div class="tl-card card">
         <div class="tl-top"><span class="tl-role">Operations Executive</span><span class="tl-date">Mar 2021 — Sep 2021</span></div>
-        <div class="tl-co">EDU-Tech (Skill Vertex) <span class="loc">📍 Bengaluru, India</span></div>
+        <div class="tl-co">EDU-Tech (Skill Vertex) <span class="loc">Bengaluru, India</span></div>
         <ul>
           <li>Managed Learning Management System (LMS) platforms and maintained operational data accuracy.</li>
           <li>Applied data modeling techniques to analyze learner engagement and performance metrics.</li>
@@ -693,7 +716,7 @@
               <span class="pf-lbl">Built with</span>
               <div class="ptags"><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">VS Code</span><span class="chip">Statistics</span><span class="chip">EDA</span></div>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Flip for details</span>
+            <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
             <span class="pnum">Project 01 · Research</span>
@@ -707,7 +730,7 @@
                 <li>Performed statistical hypothesis testing and descriptive regression summaries to quantify group differences over six survey years.</li>
               </ul>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Back</span>
+            <span class="flip-cue">Back</span>
           </div>
         </div>
       </div>
@@ -721,7 +744,7 @@
               <span class="pf-lbl">Built with</span>
               <div class="ptags"><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Data Storytelling</span></div>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Flip for details</span>
+            <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
             <span class="pnum">Project 02 · Analytics</span>
@@ -735,7 +758,7 @@
                 <li>Delivered strategic insights supporting data-driven decisions for NYC-focused business units.</li>
               </ul>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Back</span>
+            <span class="flip-cue">Back</span>
           </div>
         </div>
       </div>
@@ -749,7 +772,7 @@
               <span class="pf-lbl">Built with</span>
               <div class="ptags"><span class="chip">Python</span><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">ATS</span><span class="chip">JSON Schema</span><span class="chip">Vercel CI/CD</span></div>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Flip for details</span>
+            <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
             <span class="pnum">Project 03 · AI &amp; Automation</span>
@@ -763,7 +786,7 @@
                 <li>Deployed the live application via GitHub-to-Vercel CI/CD, with custom DNS managed through GoDaddy for production release.</li>
               </ul>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Back</span>
+            <span class="flip-cue">Back</span>
           </div>
         </div>
       </div>
@@ -777,7 +800,7 @@
               <span class="pf-lbl">Built with</span>
               <div class="ptags"><span class="chip">WebGL</span><span class="chip">Three.js</span><span class="chip">REST API</span><span class="chip">Data Visualization</span><span class="chip">Healthcare</span></div>
             </div>
-            <span class="flip-cue"><span class="cx">⇄</span> Flip for details</span>
+            <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
             <span class="pnum">Project 04 · 3D Data Visualization</span>
@@ -791,7 +814,7 @@
               </ul>
             </div>
             <a class="proj-live" href="https://www.pharmagenerichouse.com/" target="_blank" rel="noopener">Visit live site ↗</a>
-            <span class="flip-cue"><span class="cx">⇄</span> Back</span>
+            <span class="flip-cue">Back</span>
           </div>
         </div>
       </div>
@@ -894,10 +917,10 @@
       </form>
       <p class="cf-or">— or reach me directly —</p>
       <div class="contact-links">
-        <a href="mailto:iamdarshak12@gmail.com" class="cbtn prim">✉️ Email me</a>
-        <a href="https://linkedin.com/in/alapatidarshak" target="_blank" rel="noopener" class="cbtn">in LinkedIn</a>
+        <a href="mailto:iamdarshak12@gmail.com" class="cbtn prim">Email me</a>
+        <a href="https://linkedin.com/in/alapatidarshak" target="_blank" rel="noopener" class="cbtn">LinkedIn</a>
         <a href="https://github.com/Darshakalapati" target="_blank" rel="noopener" class="cbtn">GitHub</a>
-        <a href="tel:+13312290525" class="cbtn">📞 (331) 229-0525</a>
+        <a href="tel:+13312290525" class="cbtn">Call (331) 229-0525</a>
       </div>
     </div>
   </div>
