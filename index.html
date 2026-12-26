@@ -497,6 +497,21 @@
     .am-copy{padding:24px 22px}
     .am-copy p{text-align:left;hyphens:manual}
   }
+
+  /* ===== About: hook, facts strip, strengths, CTA ===== */
+  .am-hook{font-family:'Space Grotesk',sans-serif;font-size:1.24rem;font-weight:600;color:var(--charcoal);line-height:1.4;margin:0 0 20px;text-align:left}
+  .am-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
+  .fact{background:#fff7f7;border:1px solid rgba(225,29,42,.14);border-radius:12px;padding:12px 8px;text-align:center}
+  .fact .fv{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.32rem;font-weight:700;color:var(--red);line-height:1.1}
+  .fact .fl{display:block;font-size:.74rem;color:var(--muted);margin-top:4px;line-height:1.25}
+  .am-bring{margin:6px 0 2px;padding:16px 18px;border:1px solid var(--stroke);border-radius:12px;background:#fafafa}
+  .am-bring-lbl{display:block;font-size:.78rem;font-weight:600;color:var(--red);margin-bottom:10px}
+  .am-bring ul{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+  .am-bring li{position:relative;padding-left:16px;font-size:.95rem;line-height:1.5;color:var(--muted);text-align:left}
+  .am-bring li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+  .am-bring li span{font-weight:600;color:var(--charcoal);margin-right:7px}
+  .am-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  @media(max-width:620px){.am-facts{grid-template-columns:repeat(2,1fr)}.am-hook{font-size:1.12rem}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -609,11 +624,28 @@
       <div class="am-copy">
         <span class="kicker">Professional summary</span>
         <h3>Hi, I'm <span class="g">Darshak</span>.</h3>
-        <p>I am a data scientist and software engineer with over three years of experience delivering large-scale data migration, implementation, and workflow automation for enterprise clients. During my time at Accenture, across the Bath &amp; Body Works migration and internal engineering programs, I orchestrated batch-driven pipelines with Control-M, engineered end-to-end Shell and Linux scripts for legacy-to-modern database migrations, and performed rigorous SQL source-to-target validation, consistently safeguarding data integrity, accuracy, and security throughout the transition lifecycle.</p>
-        <p>Having completed a Master's in Data Science at Wichita State University, I have extended that engineering discipline into analytics, machine learning, and applied AI. My projects reflect this breadth: statistical research on national employment data, a data-storytelling case study, an AI-powered resume-tailoring engine built on the Claude and Gemini APIs with ATS optimization, and an interactive 3D healthcare analytics platform engineered with WebGL, each shipped with modern tooling and CI/CD.</p>
-        <p>My growth is grounded in continuous learning, supported by professional certifications in Power BI, Data Ingestion with Python, Data Visualization, Robotic Process Automation, and Cybersecurity Compliance &amp; Frameworks.</p>
-        <p class="sign">Above all, I value accuracy, clarity, and building data systems people can genuinely trust.</p>
-        
+        <p class="am-hook">I turn messy enterprise data into reliable pipelines and AI-powered products.</p>
+        <div class="am-facts">
+          <div class="fact"><span class="fv">3+</span><span class="fl">years at Accenture</span></div>
+          <div class="fact"><span class="fv">M.S.</span><span class="fl">Data Science</span></div>
+          <div class="fact"><span class="fv">4</span><span class="fl">shipped projects</span></div>
+          <div class="fact"><span class="fv">5</span><span class="fl">certifications</span></div>
+        </div>
+        <p>At Accenture, I engineered the data-migration pipelines behind a major retail platform: orchestrating batch workflows with Control-M, writing end-to-end Shell and Linux scripts for legacy-to-modern database migrations, and validating every load with rigorous SQL source-to-target checks so the data stayed accurate and secure.</p>
+        <p>With a Master's in Data Science from Wichita State University, I extended that engineering discipline into analytics, machine learning, and applied AI: from statistical research on national employment data to an AI-powered resume-tailoring engine on the Claude and Gemini APIs and an interactive 3D healthcare analytics platform built with WebGL, all shipped with modern tooling and CI/CD.</p>
+        <div class="am-bring">
+          <span class="am-bring-lbl">What I bring</span>
+          <ul>
+            <li><span>Enterprise data engineering</span>Control-M, Shell, SQL, large-scale migrations</li>
+            <li><span>Applied ML &amp; GenAI</span>Claude and Gemini APIs, ATS pipelines, predictive analytics</li>
+            <li><span>End-to-end delivery</span>CI/CD, WebGL, 3D analytics, production-ready products</li>
+          </ul>
+        </div>
+        <p class="sign">I build data systems people can trust, and I'd like to build yours.</p>
+        <div class="am-cta">
+          <a href="Darshak_Alapati_Resume.pdf" download class="btn btn-primary">Download resume</a>
+          <a href="#contact" class="btn btn-ghost">Let's talk</a>
+        </div>
       </div>
     </div>
   </div>
