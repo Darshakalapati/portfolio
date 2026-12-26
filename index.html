@@ -512,6 +512,22 @@
   .am-bring li span{font-weight:600;color:var(--charcoal);margin-right:7px}
   .am-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
   @media(max-width:620px){.am-facts{grid-template-columns:repeat(2,1fr)}.am-hook{font-size:1.12rem}}
+
+  /* ===== Site-wide polish: sentence-case tags, merged skills, cert grid, extras ===== */
+  .sec-tag{font-family:'Inter',system-ui,sans-serif;font-size:.86rem;letter-spacing:.01em;text-transform:none;font-weight:600;color:var(--red);margin-bottom:10px}
+  .pf-lbl,.cc-tools .cc-lbl,.hero-stats .l,.idcard .back .bt{text-transform:none;letter-spacing:.02em}
+  .pf-lbl{font-family:'Inter',system-ui,sans-serif;font-size:.78rem;color:var(--dim);font-weight:600}
+  .cc-tools .cc-lbl{font-family:'Inter',system-ui,sans-serif;font-size:.78rem;font-weight:600}
+  .hero-stats .l{font-size:.8rem}
+  .mq-band{margin:-14px 0 38px}
+  .cert-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+  .cert-grid .cert-card{flex:1 1 300px;max-width:376px}
+  .done-tag{display:inline-block;font-size:.7rem;font-weight:600;color:#0f9d63;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.32);padding:3px 10px;border-radius:100px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+  .pf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex:none}
+  .pf-foot .flip-cue{margin-top:0}
+  .pf-live{font-size:.82rem;font-weight:600;color:var(--red);border:1px solid rgba(225,29,42,.3);padding:6px 12px;border-radius:100px;background:#fff5f5;transition:background .2s,color .2s}
+  .pf-live:hover{background:var(--red);color:#fff}
+  @media(max-width:620px){.cert-grid .cert-card{max-width:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -533,7 +549,7 @@
   <a href="#hero" class="brand"><span class="dot"></span>Darshak&nbsp;Alapati</a>
   <div class="nav-links" id="navlinks">
     <a href="#about">About</a>
-    <a href="#stack">Tech</a>
+    <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
@@ -652,28 +668,17 @@
 </section>
 
 <!-- TECH STACK (interactive) -->
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">tech stack</span>
-      <h2>Tools I work with daily</h2>
-      <p>The core tools behind my data migration, automation, and analytics work.</p>
-    </div>
-    <div class="marquee">
-      <div class="mq-track"><span class="mq-item"><span class="d"></span>Python</span><span class="mq-item"><span class="d"></span>SQL</span><span class="mq-item"><span class="d"></span>Shell Scripting</span><span class="mq-item"><span class="d"></span>Control-M</span><span class="mq-item"><span class="d"></span>Power BI</span><span class="mq-item"><span class="d"></span>AWS</span><span class="mq-item"><span class="d"></span>Docker</span><span class="mq-item"><span class="d"></span>Git &amp; GitHub</span><span class="mq-item"><span class="d"></span>Java</span><span class="mq-item"><span class="d"></span>CI/CD</span><span class="mq-item"><span class="d"></span>REST API</span><span class="mq-item"><span class="d"></span>Python</span><span class="mq-item"><span class="d"></span>SQL</span><span class="mq-item"><span class="d"></span>Shell Scripting</span><span class="mq-item"><span class="d"></span>Control-M</span><span class="mq-item"><span class="d"></span>Power BI</span><span class="mq-item"><span class="d"></span>AWS</span><span class="mq-item"><span class="d"></span>Docker</span><span class="mq-item"><span class="d"></span>Git &amp; GitHub</span><span class="mq-item"><span class="d"></span>Java</span><span class="mq-item"><span class="d"></span>CI/CD</span><span class="mq-item"><span class="d"></span>REST API</span></div>
-      <div class="mq-track rev"><span class="mq-item"><span class="d"></span>Machine Learning</span><span class="mq-item"><span class="d"></span>Claude API</span><span class="mq-item"><span class="d"></span>Gemini API</span><span class="mq-item"><span class="d"></span>LLM Integration</span><span class="mq-item"><span class="d"></span>Prompt Engineering</span><span class="mq-item"><span class="d"></span>WebGL</span><span class="mq-item"><span class="d"></span>Three.js</span><span class="mq-item"><span class="d"></span>EDA</span><span class="mq-item"><span class="d"></span>JSON Schema</span><span class="mq-item"><span class="d"></span>Cursor AI</span><span class="mq-item"><span class="d"></span>Machine Learning</span><span class="mq-item"><span class="d"></span>Claude API</span><span class="mq-item"><span class="d"></span>Gemini API</span><span class="mq-item"><span class="d"></span>LLM Integration</span><span class="mq-item"><span class="d"></span>Prompt Engineering</span><span class="mq-item"><span class="d"></span>WebGL</span><span class="mq-item"><span class="d"></span>Three.js</span><span class="mq-item"><span class="d"></span>EDA</span><span class="mq-item"><span class="d"></span>JSON Schema</span><span class="mq-item"><span class="d"></span>Cursor AI</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
 <section id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">skills &amp; tools</span>
-      <h2>Full breadth of my toolkit</h2>
+      <span class="sec-tag">Skills &amp; tools</span>
+      <h2>My toolkit</h2>
       <p>A blend of engineering, data, AI, and enterprise automation capabilities.</p>
     </div>
+    <div class="mq-band reveal"><div class="marquee">
+      <div class="mq-track"><span class="mq-item"><span class="d"></span>Python</span><span class="mq-item"><span class="d"></span>SQL</span><span class="mq-item"><span class="d"></span>Shell Scripting</span><span class="mq-item"><span class="d"></span>Control-M</span><span class="mq-item"><span class="d"></span>Power BI</span><span class="mq-item"><span class="d"></span>AWS</span><span class="mq-item"><span class="d"></span>Docker</span><span class="mq-item"><span class="d"></span>Git &amp; GitHub</span><span class="mq-item"><span class="d"></span>Java</span><span class="mq-item"><span class="d"></span>CI/CD</span><span class="mq-item"><span class="d"></span>REST API</span><span class="mq-item"><span class="d"></span>Python</span><span class="mq-item"><span class="d"></span>SQL</span><span class="mq-item"><span class="d"></span>Shell Scripting</span><span class="mq-item"><span class="d"></span>Control-M</span><span class="mq-item"><span class="d"></span>Power BI</span><span class="mq-item"><span class="d"></span>AWS</span><span class="mq-item"><span class="d"></span>Docker</span><span class="mq-item"><span class="d"></span>Git &amp; GitHub</span><span class="mq-item"><span class="d"></span>Java</span><span class="mq-item"><span class="d"></span>CI/CD</span><span class="mq-item"><span class="d"></span>REST API</span></div>
+      <div class="mq-track rev"><span class="mq-item"><span class="d"></span>Machine Learning</span><span class="mq-item"><span class="d"></span>Claude API</span><span class="mq-item"><span class="d"></span>Gemini API</span><span class="mq-item"><span class="d"></span>LLM Integration</span><span class="mq-item"><span class="d"></span>Prompt Engineering</span><span class="mq-item"><span class="d"></span>WebGL</span><span class="mq-item"><span class="d"></span>Three.js</span><span class="mq-item"><span class="d"></span>EDA</span><span class="mq-item"><span class="d"></span>JSON Schema</span><span class="mq-item"><span class="d"></span>Cursor AI</span><span class="mq-item"><span class="d"></span>Machine Learning</span><span class="mq-item"><span class="d"></span>Claude API</span><span class="mq-item"><span class="d"></span>Gemini API</span><span class="mq-item"><span class="d"></span>LLM Integration</span><span class="mq-item"><span class="d"></span>Prompt Engineering</span><span class="mq-item"><span class="d"></span>WebGL</span><span class="mq-item"><span class="d"></span>Three.js</span><span class="mq-item"><span class="d"></span>EDA</span><span class="mq-item"><span class="d"></span>JSON Schema</span><span class="mq-item"><span class="d"></span>Cursor AI</span></div>
+    </div></div>
     <div class="skills-list">
       <div class="skill-row reveal"><div class="cat"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg></span><h3>Programming &amp; Scripting</h3></div><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">Shell Scripting</span><span class="chip">HTML</span></div></div>
       <div class="skill-row reveal"><div class="cat"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4L18 8.6l-4.4 1.6L12 15l-1.6-4.8L6 8.6l4.4-1.6z"/><path d="M18.5 14l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></span><h3>AI &amp; Generative AI</h3></div><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">LLM Integration</span><span class="chip">Prompt Engineering</span><span class="chip">Generative AI</span><span class="chip">Cursor AI</span><span class="chip">Claude Code CLI</span></div></div>
@@ -691,7 +696,7 @@
 <section id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">experience</span>
+      <span class="sec-tag">Experience</span>
       <h2>Where I've made an impact</h2>
       <p>Enterprise-scale engineering across migration, automation, and operations.</p>
     </div>
@@ -748,7 +753,7 @@
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">projects</span>
+      <span class="sec-tag">Projects</span>
       <h2>Featured projects</h2>
       <p>Applied work across data engineering, analytics, AI-powered automation, and interactive 3D. Click any card to flip it for the full breakdown.</p>
     </div>
@@ -854,7 +859,7 @@
               <span class="pf-lbl">Built with</span>
               <div class="ptags"><span class="chip">WebGL</span><span class="chip">Three.js</span><span class="chip">REST API</span><span class="chip">Data Visualization</span><span class="chip">Healthcare</span></div>
             </div>
-            <span class="flip-cue">Flip for details</span>
+            <div class="pf-foot"><span class="flip-cue">Flip for details</span><a class="pf-live" href="https://www.pharmagenerichouse.com/" target="_blank" rel="noopener">Visit live site</a></div>
           </div>
           <div class="pface pback">
             <span class="pnum">Project 04 / 3D Data Visualization</span>
@@ -881,7 +886,7 @@
   <div class="wrap">
     <div class="explore-band reveal">
       <div class="explore-head">
-        <span class="sec-tag">currently exploring</span>
+        <span class="sec-tag">Currently exploring</span>
         <h2>What I'm learning now</h2>
         <p>Actively deepening my skills in modern data engineering, analytics, and AI, turning today's research into tomorrow's production systems.</p>
       </div>
@@ -902,12 +907,12 @@
 <section id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">education &amp; credentials</span>
+      <span class="sec-tag">Education &amp; credentials</span>
       <h2>Foundations &amp; certifications</h2>
     </div>
     <div class="edu-grid">
       <div class="edu-item card reveal">
-        <div class="et"><h3>Wichita State University</h3><span class="edate">Jan 2024 – Dec 2025</span></div>
+        <div class="et"><h3>Wichita State University</h3><span class="edate">Jan 2024 – Dec 2025</span><span class="done-tag">Completed</span></div>
         <div class="deg">Master's, Data Science</div>
         <p>Python, Machine Learning, EDA, SQL, Data Analysis, Model Deployment, AWS, Advanced Data Storage, Power BI</p>
       </div>
@@ -957,7 +962,7 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact-card card reveal">
-      <span class="sec-tag" style="text-align:center">get in touch</span>
+      <span class="sec-tag" style="text-align:center">Get in touch</span>
       <h2>Let's build something <span class="g">data-driven</span>.</h2>
       <p>Open to Data Science, Data Engineering, and Analytics roles. I'd love to hear about your team and the problems you're solving.</p>
       <form class="contact-form" id="cform">
