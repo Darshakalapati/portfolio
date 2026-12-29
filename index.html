@@ -235,7 +235,7 @@
   /* PROJECTS */
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px}
   /* flip card */
-  .proj{height:440px;perspective:1700px;cursor:pointer;background:none;border:none;box-shadow:none;padding:0}
+  .proj{height:470px;perspective:1700px;cursor:pointer;background:none;border:none;box-shadow:none;padding:0}
   .flip-in{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d}
   .proj.flipped .flip-in{transform:rotateY(180deg)}
   .pface{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;
@@ -439,7 +439,7 @@
     .orb-wrap{min-height:250px;margin-top:14px}
     #orb-canvas{height:250px}
     .sec-head{margin-bottom:32px}
-    .proj{height:474px}                 /* extra room so backs don't clip */
+    .proj{height:520px}                 /* extra room so backs don't clip */
     .idcard{width:100%;max-width:300px}
     .explore-band{border-radius:18px}
     .mq-item{font-size:.92rem;padding:11px 19px}
@@ -574,9 +574,9 @@
         <div class="hero-creds">
           <span class="cred"><span class="cdot"></span>Ex-Accenture</span>
           <span class="cred"><span class="cdot"></span>M.S. Data Science, Wichita State</span>
-          <span class="cred"><span class="cdot"></span>3+ yrs enterprise data</span>
+          <span class="cred"><span class="cdot"></span>2+ yrs enterprise data</span>
         </div>
-        <p class="hero-desc">Data scientist and software engineer with 3+ years at Accenture delivering enterprise data migration and workflow automation. With a Master's in Data Science, I now build AI-powered and data-driven products, from LLM-based automation tools to interactive 3D analytics platforms, turning complex data into systems people rely on.</p>
+        <p class="hero-desc">Data scientist and software engineer with 2+ years at Accenture delivering enterprise data migration and workflow automation. With a Master's in Data Science, I now build AI-powered and data-driven products, from a live data-cleaning and modelling app to a pharmacy platform used by real customers, turning complex data into systems people rely on.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View my work →</a>
           <a href="Darshak_Alapati_Resume.pdf" download class="btn btn-ghost">Download resume</a>
@@ -584,7 +584,7 @@
         </div>
         <div class="hero-stats">
           <div class="s"><span class="n" data-target="3" data-suf="+">3+</span><span class="l">Years experience</span></div>
-          <div class="s"><span class="n" data-target="4" data-suf="">4</span><span class="l">Projects</span></div>
+          <div class="s"><span class="n" data-target="6" data-suf="">6</span><span class="l">Projects</span></div>
           <div class="s"><span class="n" data-target="5" data-suf="">5</span><span class="l">Certifications</span></div>
           <div class="s"><span class="n" data-target="25" data-suf="+">25+</span><span class="l">Tools &amp; tech</span></div>
         </div>
@@ -642,19 +642,19 @@
         <h3>Hi, I'm <span class="g">Darshak</span>.</h3>
         <p class="am-hook">I turn messy enterprise data into reliable pipelines and AI-powered products.</p>
         <div class="am-facts">
-          <div class="fact"><span class="fv">3+</span><span class="fl">years at Accenture</span></div>
+          <div class="fact"><span class="fv">2+</span><span class="fl">years at Accenture</span></div>
           <div class="fact"><span class="fv">M.S.</span><span class="fl">Data Science</span></div>
-          <div class="fact"><span class="fv">4</span><span class="fl">shipped projects</span></div>
+          <div class="fact"><span class="fv">6</span><span class="fl">projects</span></div>
           <div class="fact"><span class="fv">5</span><span class="fl">certifications</span></div>
         </div>
         <p>At Accenture, I engineered the data-migration pipelines behind a major retail platform: orchestrating batch workflows with Control-M, writing end-to-end Shell and Linux scripts for legacy-to-modern database migrations, and validating every load with rigorous SQL source-to-target checks so the data stayed accurate and secure.</p>
-        <p>With a Master's in Data Science from Wichita State University, I extended that engineering discipline into analytics, machine learning, and applied AI: from statistical research on national employment data to an AI-powered resume-tailoring engine on the Claude and Gemini APIs and an interactive 3D healthcare analytics platform built with WebGL, all shipped with modern tooling and CI/CD.</p>
+        <p>With a Master's in Data Science from Wichita State University, I extended that engineering discipline into analytics, machine learning, and applied AI: from statistical research on national employment data to an AI-powered resume-tailoring engine on the Claude and Gemini APIs and DataApps, a live app that cleans data, trains models, and builds dashboards.</p>
         <div class="am-bring">
           <span class="am-bring-lbl">What I bring</span>
           <ul>
             <li><span>Enterprise data engineering</span>Control-M, Shell, SQL, large-scale migrations</li>
             <li><span>Applied ML &amp; GenAI</span>Claude and Gemini APIs, ATS pipelines, predictive analytics</li>
-            <li><span>End-to-end delivery</span>CI/CD, WebGL, 3D analytics, production-ready products</li>
+            <li><span>End-to-end delivery</span>CI/CD, tested releases, products in daily use</li>
           </ul>
         </div>
         <p class="sign">I build data systems people can trust, and I'd like to build yours.</p>
@@ -755,20 +755,48 @@
     <div class="sec-head reveal">
       <span class="sec-tag">Projects</span>
       <h2>Featured projects</h2>
-      <p>Applied work across data engineering, analytics, AI-powered automation, and interactive 3D. Click any card to flip it for the full breakdown.</p>
+      <p>Applied work across data engineering, analytics, AI-powered automation, and live products. Click any card to flip it for the full breakdown.</p>
     </div>
     <div class="proj-filter reveal">
       <button class="pf-btn active" data-f="all">All</button>
       <button class="pf-btn" data-f="research">Research</button>
       <button class="pf-btn" data-f="analytics">Analytics</button>
       <button class="pf-btn" data-f="ai">AI &amp; Automation</button>
-      <button class="pf-btn" data-f="threed">3D</button>
+      <button class="pf-btn" data-f="product">Live products</button>
     </div>
     <div class="proj-grid">
+      <div class="proj reveal" data-cat="analytics" tabindex="0" role="button" aria-label="Flip card: DataApps: Clean and Model Data">
+        <div class="flip-in">
+          <div class="pface pfront">
+            <span class="pnum">Project 01 / Data Science</span>
+            <h3>DataApps: Clean and Model Data</h3>
+            <p class="pf-tagline">Upload a messy file, fix it, train models, and build a dashboard.</p>
+            <div class="pf-used">
+              <span class="pf-lbl">Built with</span>
+              <div class="ptags"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">PostgreSQL</span></div>
+            </div>
+            <div class="pf-foot"><span class="flip-cue">Flip for details</span><a class="pf-live" href="https://dataapps-team.netlify.app" target="_blank" rel="noopener">Visit live site</a></div>
+          </div>
+          <div class="pface pback">
+            <span class="pnum">Project 01 / Data Science</span>
+            <h3>DataApps: Clean and Model Data</h3>
+            <div class="pback-body">
+              <ul>
+                <li>Profiles every file on upload and gives it a quality score out of 100.</li>
+                <li>Cleans missing values, duplicates, and outliers, with a preview of every change before it is applied.</li>
+                <li>Runs regression, classification, and clustering models and explains each result in plain words.</li>
+                <li>A team project with over 250 automated tests.</li>
+              </ul>
+            </div>
+            <a class="proj-live" href="https://dataapps-team.netlify.app" target="_blank" rel="noopener">Visit live site ↗</a>
+            <span class="flip-cue">Back</span>
+          </div>
+        </div>
+      </div>
       <div class="proj reveal" data-cat="research" tabindex="0" role="button" aria-label="Flip card: Kansas Board of Regents Survey">
         <div class="flip-in">
           <div class="pface pfront">
-            <span class="pnum">Project 01 / Research</span>
+            <span class="pnum">Project 02 / Research</span>
             <h3>Kansas Board of Regents Survey</h3>
             <p class="pf-tagline">Employment-outcome analysis of college-graduate survey data across education pathways.</p>
             <div class="pf-used">
@@ -778,15 +806,14 @@
             <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
-            <span class="pnum">Project 01 / Research</span>
+            <span class="pnum">Project 02 / Research</span>
             <h3>Kansas Board of Regents Survey</h3>
             <div class="pback-body">
-              <p class="pdesc">Analyzed National Survey of College Graduates (NSCG) data to compare employment outcomes of community-college starters against state and university students.</p>
               <ul>
-                <li>Evaluated wage levels, job types, and employment status to identify potential career or wage penalties across education pathways.</li>
-                <li>Cleaned and harmonized multi-year NSCG datasets, resolving schema differences, handling nulls, and removing high-missing-rate variables.</li>
-                <li>Filtered implausible values, winsorized salary data, and conducted EDA on salary distributions and inflation-adjusted trends.</li>
-                <li>Performed statistical hypothesis testing and descriptive regression summaries to quantify group differences over six survey years.</li>
+                <li>Analyzed 449,000 survey responses in a team of four: graduates who had attended community college earned about 11% less.</li>
+                <li>Combined five waves of national survey data, 2010 to 2019, with 593 columns.</li>
+                <li>Handled missing values, implausible salaries, and outliers before the analysis.</li>
+                <li>Tested the differences with chi-square, ANOVA, and regression.</li>
               </ul>
             </div>
             <span class="flip-cue">Back</span>
@@ -796,7 +823,7 @@
       <div class="proj reveal" data-cat="analytics" tabindex="0" role="button" aria-label="Flip card: Storytelling Case Study Airbnb NYC">
         <div class="flip-in">
           <div class="pface pfront">
-            <span class="pnum">Project 02 / Analytics</span>
+            <span class="pnum">Project 03 / Analytics</span>
             <h3>Storytelling Case Study: Airbnb, NYC</h3>
             <p class="pf-tagline">Exploratory analysis of NYC Airbnb listings turned into clear, decision-ready narratives.</p>
             <div class="pf-used">
@@ -806,14 +833,13 @@
             <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
-            <span class="pnum">Project 02 / Analytics</span>
+            <span class="pnum">Project 03 / Analytics</span>
             <h3>Storytelling Case Study: Airbnb, NYC</h3>
             <div class="pback-body">
-              <p class="pdesc">Conducted comprehensive exploratory data analysis on New York City Airbnb listings and applied data storytelling to turn complex insights into clear, actionable narratives.</p>
               <ul>
                 <li>Analyzed NYC Airbnb listing data to identify patterns, trends, and operational opportunities.</li>
-                <li>Applied data storytelling techniques to translate complex insights into clear, actionable narratives.</li>
-                <li>Developed two audience-specific presentations: one for data-analysis leadership, one for acquisitions, operations, and UX teams.</li>
+                <li>Turned the findings into clear, actionable narratives.</li>
+                <li>Built two presentations for different audiences: analysis leaders, and acquisitions, operations, and UX teams.</li>
                 <li>Delivered strategic insights supporting data-driven decisions for NYC-focused business units.</li>
               </ul>
             </div>
@@ -824,7 +850,7 @@
       <div class="proj reveal" data-cat="ai" tabindex="0" role="button" aria-label="Flip card: AI-Powered Resume Tailoring and Job Data Engine">
         <div class="flip-in">
           <div class="pface pfront">
-            <span class="pnum">Project 03 / AI &amp; Automation</span>
+            <span class="pnum">Project 04 / AI &amp; Automation</span>
             <h3>AI-Powered Resume Tailoring &amp; Job Data Engine</h3>
             <p class="pf-tagline">LLM-driven pipeline that aligns resumes to job schemas and optimizes them for ATS.</p>
             <div class="pf-used">
@@ -834,45 +860,72 @@
             <span class="flip-cue">Flip for details</span>
           </div>
           <div class="pface pback">
-            <span class="pnum">Project 03 / AI &amp; Automation</span>
+            <span class="pnum">Project 04 / AI &amp; Automation</span>
             <h3>AI-Powered Resume Tailoring &amp; Job Data Engine</h3>
             <div class="pback-body">
-              <p class="pdesc">An automated pipeline that parses unstructured resumes, aligns candidate data to job-description schemas, and re-frames content for ATS optimization using large language models.</p>
               <ul>
-                <li>Architected an automated data pipeline that parses unstructured resume files (PDF/DOCX) and maps candidate entity data against target job-description (JD) schemas.</li>
-                <li>Integrated Claude and Gemini APIs for semantic text extraction, skill-gap analytics, and dynamic re-framing of resume bullet points for ATS (Applicant Tracking System) optimization.</li>
-                <li>Accelerated development with Claude Code CLI and Cursor AI for modular script generation, automated data validation, and JSON schema enforcement.</li>
-                <li>Deployed the live application via GitHub-to-Vercel CI/CD, with custom DNS managed through GoDaddy for production release.</li>
+                <li>Parses PDF and DOCX resumes and maps them to the job description.</li>
+                <li>Uses the Claude and Gemini APIs to extract text, find skill gaps, and reword bullet points for applicant tracking systems.</li>
+                <li>Checks every output against a JSON schema.</li>
+                <li>Deployed through GitHub and Vercel with automatic releases.</li>
               </ul>
             </div>
             <span class="flip-cue">Back</span>
           </div>
         </div>
       </div>
-      <div class="proj reveal" data-cat="threed" tabindex="0" role="button" aria-label="Flip card: Interactive 3D Healthcare Analytics and Diagnostic Platform">
+      <div class="proj reveal" data-cat="product" tabindex="0" role="button" aria-label="Flip card: The Pharma Generic House">
         <div class="flip-in">
           <div class="pface pfront">
-            <span class="pnum">Project 04 / 3D Data Visualization</span>
-            <h3>Interactive 3D Healthcare Analytics &amp; Diagnostic Platform</h3>
-            <p class="pf-tagline">A 3D web platform for exploring diagnostic tests, anatomy, and appointment workflows.</p>
+            <span class="pnum">Project 05 / Live Product</span>
+            <h3>The Pharma Generic House</h3>
+            <p class="pf-tagline">The website and admin panel of a working pharmacy in Vijayawada, India.</p>
             <div class="pf-used">
               <span class="pf-lbl">Built with</span>
-              <div class="ptags"><span class="chip">WebGL</span><span class="chip">Three.js</span><span class="chip">REST API</span><span class="chip">Data Visualization</span><span class="chip">Healthcare</span></div>
+              <div class="ptags"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div>
             </div>
             <div class="pf-foot"><span class="flip-cue">Flip for details</span><a class="pf-live" href="https://www.pharmagenerichouse.com/" target="_blank" rel="noopener">Visit live site</a></div>
           </div>
           <div class="pface pback">
-            <span class="pnum">Project 04 / 3D Data Visualization</span>
-            <h3>Interactive 3D Healthcare Analytics &amp; Diagnostic Platform</h3>
+            <span class="pnum">Project 05 / Live Product</span>
+            <h3>The Pharma Generic House</h3>
             <div class="pback-body">
-              <p class="pdesc">An interactive 3D web platform for pharmaceutical data visualization, letting users explore diagnostic tests and human anatomy, with blood-test parameters, doctor availability, and appointment workflows.</p>
               <ul>
-                <li>Engineered an interactive 3D web platform for pharmaceutical data visualization, enabling users to explore structured medical diagnostic tests and human anatomy data.</li>
-                <li>Built backend API integration to process, map, and render diagnostic blood-test parameters, doctor-profile availability, and appointment-scheduling workflows.</li>
-                <li>Leveraged Cursor AI and Claude Code CLI to streamline WebGL state-management logic and optimize large 3D asset payload delivery.</li>
+                <li>Built a searchable directory of about 4,000 medicines, imported from the shop's Excel export.</li>
+                <li>Created booking for doctors and lab tests, with instant alerts to the shop.</li>
+                <li>Designed a phone loyalty card with QR sign-up, in English and Telugu.</li>
+                <li>Secured every table with row-level security and an admin panel of 17 sections.</li>
               </ul>
             </div>
             <a class="proj-live" href="https://www.pharmagenerichouse.com/" target="_blank" rel="noopener">Visit live site ↗</a>
+            <span class="flip-cue">Back</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj reveal" data-cat="product" tabindex="0" role="button" aria-label="Flip card: Booklet View">
+        <div class="flip-in">
+          <div class="pface pfront">
+            <span class="pnum">Project 06 / Live Product</span>
+            <h3>Booklet View</h3>
+            <p class="pf-tagline">Account books for small shopkeepers that open as real 3D books.</p>
+            <div class="pf-used">
+              <span class="pf-lbl">Built with</span>
+              <div class="ptags"><span class="chip">Django</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Render</span></div>
+            </div>
+            <div class="pf-foot"><span class="flip-cue">Flip for details</span><a class="pf-live" href="https://booklet-view.onrender.com" target="_blank" rel="noopener">Visit live site</a></div>
+          </div>
+          <div class="pface pback">
+            <span class="pnum">Project 06 / Live Product</span>
+            <h3>Booklet View</h3>
+            <div class="pback-body">
+              <ul>
+                <li>Designed twelve ready-ruled books, from daily sales and customer credit to stock and expiry dates.</li>
+                <li>Made it work without internet: entries are saved on the phone first and synced later.</li>
+                <li>Added name search across every entry and automatic totals for any day.</li>
+                <li>Built the page-turning 3D book, with import from Excel and CSV.</li>
+              </ul>
+            </div>
+            <a class="proj-live" href="https://booklet-view.onrender.com" target="_blank" rel="noopener">Visit live site ↗</a>
             <span class="flip-cue">Back</span>
           </div>
         </div>
