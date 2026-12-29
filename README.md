@@ -18,8 +18,7 @@ python3 -m http.server 8080
 This repo is set up for **continuous deployment**. Any push to the `main`
 branch automatically rebuilds and publishes the live site.
 
-- Hosting: Netlify (see `netlify.toml`)
-- Alternative: GitHub Pages workflow in `.github/workflows/deploy.yml`
+- Hosting: Vercel (see `vercel.json`)
 
 ## Making changes
 1. Edit `index.html`.
@@ -34,9 +33,9 @@ branch automatically rebuilds and publishes the live site.
 ## Structure
 ```
 .
-├── index.html                 # the entire site
-├── netlify.toml               # Netlify config (custom domain + headers)
-├── .github/workflows/deploy.yml  # optional GitHub Pages auto-deploy
-├── CNAME                      # custom domain for GitHub Pages
+├── index.html                    # the entire site
+├── vercel.json                   # Vercel config (clean URLs + headers)
+├── Darshak_Alapati_Resume.pdf    # resume linked from the site
+├── *.png, *.jpg                  # photos, icons and the link preview
 └── README.md
 ```
